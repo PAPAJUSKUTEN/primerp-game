@@ -1,12 +1,116 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <title>Moja strona</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zielony Parapet – sklep z roślinami</title>
+  <style>
+    /* WYGLĄD (CSS) */
+    :root {
+      color-scheme: light;
+      --tlo: #eef4ee;
+      --karta: #ffffff;
+      --tekst: #12352a;
+      --akcent: #b8336a;
+      --napis: #ffffff;
+    }
+    /* kolory dla trybu ciemnego */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --tlo: #0f211b;
+        --karta: #183128;
+        --tekst: #e4f2e8;
+        --akcent: #f08bb2;
+        --napis: #1d0a12;
+      }
+    }
+    body {
+      font-family: Verdana, sans-serif;
+      background: var(--tlo);
+      color: var(--tekst);
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 { font-family: Georgia, serif; font-size: 2.5rem; }
+    .produkty {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .produkt {
+      background: var(--karta);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .zdjecie { font-size: 4rem; }
+    button {
+      background: var(--akcent);
+      color: var(--napis);
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .koszyk { margin-top: 32px; border-top: 3px solid var(--akcent); }
+  </style>
 </head>
 <body>
-    <h1>Cześć, świecie!</h1>
-    <p>To jest moja pierwsza strona.</p>
-    <a href="https://pl.wikipedia.org">Przejdź do Wikipedii</a>
+  <!-- TREŚĆ (HTML) -->
+  <h1>Zielony Parapet</h1>
+  <p>Rośliny dla początkujących.</p>
+
+  <div class="produkty">
+    <div class="produkt">
+      <div class="zdjecie">🌵</div>
+      <h2>Kaktus</h2>
+      <p>25 zł</p>
+      <button onclick="dodaj('Kaktus', 25)">Dodaj do koszyka</button>
+    </div>
+
+    <div class="produkt">
+      <div class="zdjecie">🌿</div>
+      <h2>Monstera</h2>
+      <p>60 zł</p>
+      <button onclick="dodaj('Monstera', 60)">Dodaj do koszyka</button>
+    </div>
+
+    <div class="produkt">
+      <div class="zdjecie">🌻</div>
+      <h2>Słonecznik</h2>
+      <p>18 zł</p>
+      <button onclick="dodaj('Słonecznik', 18)">Dodaj do koszyka</button>
+    </div>
+  </div>
+
+  <div class="koszyk">
+    <h2>Koszyk</h2>
+    <ul id="lista"></ul>
+    <p>Razem: <strong id="suma">0</strong> zł</p>
+    <button onclick="wyczysc()">Wyczyść koszyk</button>
+  </div>
+
+  <script>
+    // DZIAŁANIE (JavaScript)
+    let razem = 0;
+
+    function dodaj(nazwa, cena) {
+      const pozycja = document.createElement('li');
+      pozycja.textContent = nazwa + ' – ' + cena + ' zł';
+      document.getElementById('lista').appendChild(pozycja);
+
+      razem = razem + cena;
+      document.getElementById('suma').textContent = razem;
+    }
+
+    function wyczysc() {
+      razem = 0;
+      document.getElementById('lista').innerHTML = '';
+      document.getElementById('suma').textContent = razem;
+    }
+  </script>
 </body>
 </html>
